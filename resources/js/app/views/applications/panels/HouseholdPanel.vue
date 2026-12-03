@@ -35,6 +35,14 @@ function personsLine(info) {
 	return `${total} (${adults} Erwachsene, ${children} Kinder)`
 }
 
+// null = not asked yet (applications from before the question existed).
+function carsLine(info) {
+	if (info.has_car == null) return '–'
+	if (!info.has_car) return 'Keine'
+	const count = info.car_count ? `${info.car_count} ${info.car_count === 1 ? 'Auto' : 'Autos'}` : 'Ja'
+	return `${count}, Parkplatz benötigt: ${fmtYesNo(info.needs_parking)}`
+}
+
 function years(children) {
 	return children?.length ? children.map((c) => c.birth_year).filter(Boolean).join(', ') : '–'
 }
@@ -63,6 +71,9 @@ function childrenError(errors) {
 				</InfoRow>
 				<InfoRow label="Haustiere">
 					{{ data.info.has_pets ? (data.info.pets_description || 'Ja') : 'Keine' }}
+				</InfoRow>
+				<InfoRow label="Autos">
+					{{ carsLine(data.info) }}
 				</InfoRow>
 				<InfoRow label="Bemerkungen" class="items-start!">
 					{{ data.info.remarks || '–' }}
@@ -108,6 +119,18 @@ function childrenError(errors) {
 				<EditRow v-if="draft.info.has_pets" label="Beschreibung Haustiere" :error="errors['household_info.pets_description']">
 					<Input v-model="draft.info.pets_description" :hasError="!!errors['household_info.pets_description']" />
 				</EditRow>
+
+				<EditRow label="Auto im Haushalt" :error="errors['household_info.has_car']">
+					<Select v-model="draft.info.has_car" :options="yesNoOptions" />
+				</EditRow>
+				<template v-if="draft.info.has_car">
+					<EditRow label="Anzahl Autos" :error="errors['household_info.car_count']">
+						<Input v-model.number="draft.info.car_count" type="number" min="1" :hasError="!!errors['household_info.car_count']" />
+					</EditRow>
+					<EditRow label="Auf Parkplatz angewiesen" :error="errors['household_info.needs_parking']">
+						<Select v-model="draft.info.needs_parking" :options="yesNoOptions" />
+					</EditRow>
+				</template>
 
 				<EditRow label="Bemerkungen" :error="errors['household_info.remarks']" class="items-start!">
 					<Textarea v-model="draft.info.remarks" :rows="4" :hasError="!!errors['household_info.remarks']" class="py-5!" />

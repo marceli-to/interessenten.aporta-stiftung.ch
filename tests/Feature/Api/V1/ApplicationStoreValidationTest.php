@@ -90,6 +90,34 @@ it('requires pets_description when has_pets is true', function () {
 	submit($data, $this->headers)->assertStatus(422)->assertJsonValidationErrors(['household_info.pets_description']);
 });
 
+it('requires car_count and needs_parking when has_car is true', function () {
+	$data = laafifFixture();
+	$data['household_info']['has_car'] = true;
+
+	submit($data, $this->headers)->assertStatus(422)->assertJsonValidationErrors(['household_info.car_count', 'household_info.needs_parking']);
+});
+
+it('stores the car answers', function () {
+	$data = laafifFixture();
+	$data['household_info']['has_car'] = true;
+	$data['household_info']['car_count'] = 2;
+	$data['household_info']['needs_parking'] = false;
+
+	submit($data, $this->headers)->assertCreated();
+
+	expect(\App\Models\Application::where('submission_id', $data['submission_id'])->first())
+		->has_car->toBeTrue()
+		->car_count->toBe(2)
+		->needs_parking->toBeFalse();
+});
+
+it('accepts a submission without the car question (queued before it existed)', function () {
+	$data = laafifFixture();
+	unset($data['household_info']['has_car'], $data['household_info']['car_count'], $data['household_info']['needs_parking']);
+
+	submit($data, $this->headers)->assertCreated();
+});
+
 it('rejects children count mismatch', function () {
 	$data = laafifFixture();
 	$data['household_info']['total_persons'] = 2;

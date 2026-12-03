@@ -56,6 +56,9 @@ class Present
 				'all_children_live_constantly' => $application->all_children_live_constantly,
 				'has_pets' => $application->has_pets,
 				'pets_description' => $application->pets_description,
+				'has_car' => $application->has_car,
+				'car_count' => $application->car_count,
+				'needs_parking' => $application->needs_parking,
 				'remarks' => $application->remarks,
 			],
 

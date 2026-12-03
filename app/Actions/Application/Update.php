@@ -133,14 +133,25 @@ class Update
 	 */
 	private function householdAttributes(array $household): array
 	{
-		return array_intersect_key($household, array_flip([
+		$attributes = array_intersect_key($household, array_flip([
 			'total_persons',
 			'adults_count',
 			'children_count',
 			'all_children_live_constantly',
 			'has_pets',
 			'pets_description',
+			'has_car',
+			'car_count',
+			'needs_parking',
 			'remarks',
 		]));
+
+		// Car details only apply to a household with a car.
+		if (array_key_exists('has_car', $attributes) && $attributes['has_car'] !== true) {
+			$attributes['car_count'] = null;
+			$attributes['needs_parking'] = null;
+		}
+
+		return $attributes;
 	}
 }

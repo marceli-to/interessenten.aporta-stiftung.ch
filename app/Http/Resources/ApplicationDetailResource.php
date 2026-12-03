@@ -59,6 +59,9 @@ class ApplicationDetailResource extends JsonResource
 				'all_children_live_constantly' => $this->all_children_live_constantly,
 				'has_pets' => $this->has_pets,
 				'pets_description' => $this->pets_description,
+				'has_car' => $this->has_car,
+				'car_count' => $this->car_count,
+				'needs_parking' => $this->needs_parking,
 				'remarks' => $this->remarks,
 			],
 

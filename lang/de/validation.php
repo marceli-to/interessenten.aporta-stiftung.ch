@@ -66,6 +66,9 @@ $applicationAttributes = array_merge(
 		'household_info.all_children_live_constantly' => 'Kinder dauerhaft im Haushalt',
 		'household_info.has_pets'                  => 'Haustiere',
 		'household_info.pets_description'          => 'Beschreibung Haustiere',
+		'household_info.has_car'                   => 'Auto im Haushalt',
+		'household_info.car_count'                 => 'Anzahl Autos',
+		'household_info.needs_parking'             => 'Parkplatz',
 		'household_info.remarks'                   => 'Bemerkungen',
 
 		'children'                 => 'Kinder',

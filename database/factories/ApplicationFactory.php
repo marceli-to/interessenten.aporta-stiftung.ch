@@ -44,6 +44,9 @@ class ApplicationFactory extends Factory
 			'all_children_live_constantly' => null,
 			'has_pets' => false,
 			'pets_description' => null,
+			'has_car' => false,
+			'car_count' => null,
+			'needs_parking' => null,
 			'remarks' => null,
 		];
 	}

@@ -74,6 +74,9 @@ class Store
 			'all_children_live_constantly' => $household['all_children_live_constantly'] ?? null,
 			'has_pets' => $household['has_pets'],
 			'pets_description' => $household['pets_description'] ?? null,
+			'has_car' => $household['has_car'] ?? null,
+			'car_count' => ($household['has_car'] ?? null) ? ($household['car_count'] ?? null) : null,
+			'needs_parking' => ($household['has_car'] ?? null) ? ($household['needs_parking'] ?? null) : null,
 			'remarks' => $household['remarks'] ?? null,
 		]);
 

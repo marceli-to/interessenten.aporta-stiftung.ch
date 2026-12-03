@@ -116,6 +116,11 @@
     $childYears = collect($a['children'] ?? [])->pluck('birth_year')->filter()->implode(', ');
     $hasChildren = !empty($a['children']);
     $pets = $hh['has_pets'] ? ($hh['pets_description'] ?: 'Ja') : 'Keine';
+    $cars = match (true) {
+      is_null($hh['has_car']) => '–',
+      ! $hh['has_car'] => 'Keine',
+      default => ($hh['car_count'] ? $hh['car_count'].' '.($hh['car_count'] === 1 ? 'Auto' : 'Autos') : 'Ja'),
+    };
   @endphp
   <div class="block">
     <div class="bar">Haushalt &amp; weitere Angaben</div>
@@ -126,6 +131,10 @@
         <div class="row"><dt>Kinder dauerhaft im Haushalt</dt><x-pdf.bool :value="$hh['all_children_live_constantly']" /></div>
       @endif
       <div class="row"><dt>Haustiere</dt><dd>{{ $pets }}</dd></div>
+      <div class="row"><dt>Autos</dt><dd>{{ $cars }}</dd></div>
+      @if($hh['has_car'])
+        <div class="row"><dt>Auf Parkplatz angewiesen</dt><x-pdf.bool :value="$hh['needs_parking']" /></div>
+      @endif
       <div class="row"><dt>Bemerkungen</dt><dd class="long">{{ $hh['remarks'] ?: '–' }}</dd></div>
     </dl>
   </div>

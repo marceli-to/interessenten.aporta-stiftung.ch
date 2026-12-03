@@ -79,6 +79,11 @@ trait ApplicationPayloadRules
 			'household_info.all_children_live_constantly' => ['nullable', 'boolean'],
 			'household_info.has_pets' => [$req, 'boolean'],
 			'household_info.pets_description' => ['nullable', 'string', 'max:200', 'required_if:household_info.has_pets,true'],
+			// Nullable even on intake: applications queued on the website before
+			// the question existed must still be accepted. The form requires it.
+			'household_info.has_car' => ['nullable', 'boolean'],
+			'household_info.car_count' => ['nullable', 'required_if:household_info.has_car,true', 'integer', 'min:1', 'max:20'],
+			'household_info.needs_parking' => ['nullable', 'required_if:household_info.has_car,true', 'boolean'],
 			'household_info.remarks' => ['nullable', 'string', 'max:5000'],
 		];
 	}

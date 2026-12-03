@@ -38,6 +38,9 @@ class Application extends Model
 			'children_count' => 'integer',
 			'all_children_live_constantly' => 'boolean',
 			'has_pets' => 'boolean',
+			'has_car' => 'boolean',
+			'car_count' => 'integer',
+			'needs_parking' => 'boolean',
 		];
 	}
 
@@ -118,7 +121,7 @@ class Application extends Model
 				'wants_elevator', 'max_gross_rent', 'earliest_move_in',
 				'property_group', 'property_class',
 				'total_persons', 'adults_count', 'children_count',
-				'has_pets', 'remarks',
+				'has_pets', 'has_car', 'car_count', 'needs_parking', 'remarks',
 			])
 			->logOnlyDirty()
 			->dontLogEmptyChanges();
