@@ -220,7 +220,14 @@ synchrone Export nutzt sie via `->onLambda()` in Prod).
       Tests: `LifecycleAutomationTest` (Archiv-Frist, extended_at-Stichtag, terminale
       Status, System-StatusEvent, Lösch-Frist, ohne archived_at, offene unangetastet).
 
-- [ ] **OFFEN: Lifecycle in Prod einschalten (Stand 06.11.2026)**
+- [x] **Lifecycle in Prod eingeschaltet (03.12.2026)**
+      OK Kundin 19.11.2026 („Punkt 5 … passt so"). Vorschau 03.12.: 45 → archivieren,
+      1285 → Gelöscht. DB-Backup vorher, Crontab umgestellt auf `schedule:run` (alte
+      `queue:work`-Zeile entfernt, Backup `~/crontab-backup-2026-12-03.txt`). App läuft
+      in UTC → Läufe um 04:00/04:10 Schweizer Zeit (Winter). **Am 04.12. prüfen:**
+      `app:lifecycle-preview` = 0 / 0.
+
+      Historie:
       Archivieren + Löschen sind gebaut, liefen in Prod aber **nie**: der Prod-Crontab
       ruft `queue:work` direkt auf statt `schedule:run` (Queue/E-Mails laufen also,
       die Nacht-Jobs nicht). Der erste Lauf holt den ganzen Rückstand auf einmal nach.
@@ -292,6 +299,9 @@ synchrone Export nutzt sie via `->onLambda()` in Prod).
         Löschbestätigungsmail ohne „erneut bei uns bewerben". Texte erneut als
         `aporta-verlaengerung-texte.txt` zusammengestellt; Kundin prüft mit dem
         Bewirtschaftungsteam.
+      - **OK des Teams 03.12.2026, in Prod deployt (03.12.2026)** — beide Repos,
+        End-to-End mit eigenem Eintrag getestet (Aktualisieren, Bestätigen,
+        abgelaufener Link).
 
 ## 7. Zimmer-/Wohnungsgrösse
 
@@ -334,16 +344,16 @@ synchrone Export nutzt sie via `->onLambda()` in Prod).
 
 - Excel-Export: Welche Felder?
 - Copy to Clipboard: Welche Felder?
-- Lifecycle in Prod einschalten: Einverständnis + Startdatum (§6, Mail mit Zahlen/CSVs).
-- Verlängerung: Textkorrekturen der Kundin umgesetzt und gepusht (25.11.2026), Texte
-  erneut zusammengestellt (aporta-verlaengerung-texte.txt) zum Versand an Corinna; sie
-  prüft mit dem Bewirtschaftungsteam. Nach ihrem OK Deploy beider Repos
-  (Interessenten + Website). (Gesuchsformulare: online seit 24.11., 48h-Fenster.)
-- Anmeldeformular: Frage nach dem **Auto**, Textvorschlag der Kundin folgt. Bestehende
-  Bewerbungen bleiben ohne Angabe, bis sie beim Verlängern aktualisiert werden.
+- [x] Lifecycle in Prod eingeschaltet (03.12.2026, §6).
+- [x] Verlängerung: OK des Teams 03.12.2026, beide Repos in Prod deployt (03.12.2026).
+  (Gesuchsformulare: online seit 24.11., 48h-Fenster.)
+- [x] Anmeldeformular: Frage nach dem **Auto** umgesetzt und deployt (03.12.2026; Felder
+  `has_car`, `car_count`, `needs_parking`, Panel + PDF). Bestehende Bewerbungen bleiben
+  ohne Angabe, bis sie beim Verlängern aktualisiert werden. Rückmeldung an Corinna/Laura.
 
 ### Setup Prod: Crontab (zwingend für Queue + Lifecycle)
 
+> **Stand 03.12.2026: Crontab auf `schedule:run` umgestellt (s. §6).** Früherer
 > **Ist-Zustand Prod (06.11.2026):** Hostpoint, `wibicuke@s128`, App unter
 > `/home/wibicuke/www/interessenten.aporta-stiftung.ch`. CLI-Default ist PHP 8.2 →
 > immer `/usr/local/php83/bin/php` verwenden. Der Crontab ruft aktuell nur
