@@ -350,6 +350,15 @@ synchrone Export nutzt sie via `->onLambda()` in Prod).
 - [x] Anmeldeformular: Frage nach dem **Auto** umgesetzt und deployt (03.12.2026; Felder
   `has_car`, `car_count`, `needs_parking`, Panel + PDF). Bestehende Bewerbungen bleiben
   ohne Angabe, bis sie beim Verlängern aktualisiert werden. Rückmeldung an Corinna/Laura.
+- [x] Anmeldeformular (Website): **Zugangscodes wieder einmalig** (07.12.2026, Website
+  `e69c888`). Seit der Backend-Migration (`6d02a18`) wurde der Code aus
+  `storage/app/key.json` nie als benutzt markiert → weitergeleitete Codes gingen
+  beliebig oft. Jetzt verbraucht der erste gültige Submit den Code (`FormKeys`,
+  Dateilock); Master-Passwort und Public-Modus unverändert. Nachträglich die 14 von der
+  Kundin gemeldeten, bereits benutzten Codes in Prod gesperrt mit
+  `php artisan form-keys:mark-used <datei> [--dry-run]` (Website `7bed81f`; ein
+  Passwort pro Zeile, Datei ausserhalb des Webroots ablegen und danach löschen).
+  Backup: `storage/app/key.json.bak-20261207-140410` (kann nach ein paar Tagen weg).
 
 ### Setup Prod: Crontab (zwingend für Queue + Lifecycle)
 
